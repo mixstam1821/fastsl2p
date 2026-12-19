@@ -3,7 +3,7 @@
 **Vegetation maps from Sentinel-2, fast: leaf area index, fAPAR, vegetation cover, chlorophyll and water content, with Rust.**
 
 <p align="center">
-  <img src="assets/Screenshot_20261219_124025.png" width="760" alt="fastsl2p Bokeh dashboard">
+  <img src="assets/Screenshot_20261219_124025.png" >
 </p>
 
 Give it a Sentinel-2 L2A product (the `.zip` as you download it), or just an area and dates (it
@@ -161,8 +161,8 @@ near-infrared): sharper, but less information per pixel (CWC in particular).
 All options: `fastsl2p --help`.
 
 <p align="center">
-  <img src="assets/Screenshot_20261219_123754.png" width="360" alt="LAI quicklook">
-  <img src="assets/Screenshot_20261219_123934.png" width="430" alt="histograms">
+  <img src="assets/Screenshot_20261219_123754.png" >
+  <img src="assets/Screenshot_20261219_123934.png" >
 </p>
 
 ### Python
