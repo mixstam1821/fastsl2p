@@ -1,0 +1,4 @@
+collection=S2_SR
+size=128
+bands=B03 B04 B05 B06 B07 B8A B11 B12
+variables=LAI fAPAR fCOVER CCC CWC Albedo

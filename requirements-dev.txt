@@ -1,0 +1,3 @@
+numpy
+pytest
+rasterio   # read the GeoTIFFs back and the test product's JPEG2000 bands (GDAL)

@@ -1,0 +1,3 @@
+tests/data/** binary linguist-generated=true
+tools/** linguist-detectable=false
+src/nets_data.rs linguist-generated=true

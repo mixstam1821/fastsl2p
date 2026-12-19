@@ -1,0 +1,55 @@
+# Python package `fastsl2p`: the Rust engine as a native extension module (PyO3), built by maturin.
+#
+#   pip install maturin
+#   maturin develop                  # build + install into the active virtualenv
+#   maturin build                    # build a wheel into target/wheels/ (release-python profile)
+#   pip install .                    # build + install like any other package
+#
+# The `fastsl2p` command line tool is still built with plain cargo; nothing here changes that.
+# Full guide: docs/PYTHON.md
+
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "fastsl2p"
+dynamic = ["version"]          # taken from Cargo.toml
+description = "Vegetation maps (LAI, fAPAR, fCOVER, chlorophyll, water content, albedo) from Sentinel-2 L2A with SL2P - fast Rust engine"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Michael Stamatis" }]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.21"]
+keywords = ["sentinel-2", "lai", "fapar", "fcover", "vegetation", "sl2p", "remote-sensing", "biophysical"]
+classifiers = [
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+
+[project.optional-dependencies]
+xarray = ["xarray"]
+test = ["pytest", "rasterio"]
+
+[project.urls]
+Repository = "https://github.com/mixstam1821/fastsl2p"
+Documentation = "https://github.com/mixstam1821/fastsl2p/blob/main/docs/PYTHON.md"
+
+[project.scripts]
+# `pip install fastsl2p` also gives you the `fastsl2p` command (same code as the Rust binary).
+fastsl2p = "fastsl2p:main"
+
+[tool.maturin]
+python-source = "python"                 # the pure-Python part lives in python/fastsl2p/
+module-name = "fastsl2p._fastsl2p"       # the compiled part is fastsl2p/_fastsl2p.*
+features = ["python"]                    # --features on the command line REPLACES this: add "python"
+profile = "release-python"
+include = [{ path = "LICENSE", format = "sdist" }, { path = "NOTICE", format = "sdist" }]
+exclude = ["tests/data/**/*"]

@@ -1,0 +1,16 @@
+/target
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+/dist/
+*.egg-info/
+# Python module (maturin develop)
+/python/fastsl2p/_fastsl2p*.so
+/python/fastsl2p/_fastsl2p*.pyd
+# outputs of the examples
+out/
+plots/
+dashboard_out/
+quickstart_out/
+field_timeseries.csv

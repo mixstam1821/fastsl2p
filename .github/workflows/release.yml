@@ -1,0 +1,36 @@
+# Push a tag like v0.1.0 to build the command-line binaries and attach them to a GitHub release.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - { os: ubuntu-latest,  target: linux-x86_64,  exe: fastsl2p }
+          - { os: macos-latest,   target: macos-arm64,   exe: fastsl2p }
+          - { os: windows-latest, target: windows-x86_64, exe: fastsl2p.exe }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release
+      - name: Package
+        shell: bash
+        run: |
+          mkdir dist
+          cp target/release/${{ matrix.exe }} README.md LICENSE NOTICE dist/
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            7z a fastsl2p-${{ github.ref_name }}-${{ matrix.target }}.zip ./dist/*
+          else
+            tar -C dist -czf fastsl2p-${{ github.ref_name }}-${{ matrix.target }}.tar.gz .
+          fi
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            fastsl2p-*.tar.gz
+            fastsl2p-*.zip

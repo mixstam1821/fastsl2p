@@ -1,0 +1,123 @@
+# Builds the Python wheels (PyO3 module, see docs/PYTHON.md) and, for a tag, publishes them to PyPI.
+#
+# * Pure Rust (JPEG2000 included), so no system libraries are needed on any platform.
+# * abi3: one wheel per platform covers every CPython >= 3.9.
+# * Publishing uses PyPI "trusted publishing": on pypi.org add this repository + workflow
+#   (python-wheels.yml) + environment "pypi" as a trusted publisher once; no token needed.
+name: python-wheels
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    strategy:
+      matrix:
+        include:
+          - { runner: ubuntu-latest,    target: x86_64 }
+          - { runner: ubuntu-24.04-arm, target: aarch64 }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: PyO3/maturin-action@v1
+        with:
+          target: ${{ matrix.target }}
+          manylinux: "2_28"
+          # No --release: the profile comes from pyproject.toml (release-python).
+          args: --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-linux-${{ matrix.target }}
+          path: dist
+
+  macos:
+    strategy:
+      matrix:
+        include:
+          - { runner: macos-latest, target: aarch64 }   # Apple silicon
+          - { runner: macos-latest, target: x86_64 }    # Intel (cross-compiled on Apple silicon)
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: PyO3/maturin-action@v1
+        with:
+          target: ${{ matrix.target }}
+          args: --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-macos-${{ matrix.target }}
+          path: dist
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - uses: PyO3/maturin-action@v1
+        with:
+          target: x64
+          args: --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-windows-x64
+          path: dist
+
+  sdist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: PyO3/maturin-action@v1
+        with:
+          command: sdist
+          args: --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdist
+          path: dist
+
+  test:
+    needs: [linux, windows]
+    strategy:
+      matrix:
+        include:
+          - { os: ubuntu-latest,  wheels: wheels-linux-x86_64 }
+          - { os: windows-latest, wheels: wheels-windows-x64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.wheels }}
+          path: dist
+      - run: pip install --no-index --find-links dist fastsl2p
+      - run: pip install -r requirements-dev.txt
+      - run: python -c "import fastsl2p; print(fastsl2p.__version__)"
+      - run: fastsl2p --version
+      - run: pytest -q tests/test_python.py
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, macos, windows, sdist, test]
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist

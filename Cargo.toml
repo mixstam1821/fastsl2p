@@ -1,0 +1,56 @@
+[package]
+name = "fastsl2p"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Vegetation maps (LAI, fAPAR, fCOVER, CCC, CWC, albedo) from Sentinel-2 L2A with SL2P, fast"
+license = "MIT"
+authors = ["Michael Stamatis"]
+repository = "https://github.com/mixstam1821/fastsl2p"
+readme = "README.md"
+keywords = ["sentinel-2", "lai", "vegetation", "remote-sensing", "sl2p"]
+categories = ["science::geo", "command-line-utilities"]
+exclude = ["tests/data/*", "examples/bokeh/*"]
+
+[lib]
+# rlib: used by the `fastsl2p` binary (src/main.rs).
+# cdylib: the Python extension module that maturin builds with `--features python`.
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "fastsl2p"
+path = "src/main.rs"
+
+[features]
+# Python bindings (src/python.rs). Turned on by maturin through pyproject.toml; plain `cargo build`
+# does not need Python at all.
+python = ["dep:pyo3", "dep:numpy", "pyo3/extension-module"]
+
+[dependencies]
+rayon = "1"
+roxmltree = "0.20"
+# pure Rust JPEG2000 (port of OpenJPEG): no C library needed on any platform
+openjp2 = { version = "0.7", default-features = false, features = ["rayon", "simd"] }
+zip = { version = "2", default-features = false, features = ["deflate-flate2", "flate2"] }
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+# cloud access (STAC search + COG range reads); pure Rust TLS
+ureq = { version = "3", default-features = false, features = ["rustls", "gzip"] }
+serde_json = "1"
+weezl = "0.2"
+ruzstd = "0.9"
+pyo3 = { version = "0.30", optional = true, features = ["abi3-py39"] }
+numpy = { version = "0.30", optional = true }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+
+# Used by maturin (pyproject.toml). Same as release (panics unwind, so a bug becomes a Python
+# exception instead of ending the Python process); kept as its own profile, as in fcirgb.
+[profile.release-python]
+inherits = "release"
+panic = "unwind"
+
+[dev-dependencies]
+zip = { version = "2", default-features = false, features = ["deflate-flate2", "flate2"] }
