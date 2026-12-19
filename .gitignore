@@ -5,6 +5,7 @@ __pycache__/
 .venv/
 /dist/
 *.egg-info/
+assets/fastsl2p_showcase.html
 # Python module (maturin develop)
 /python/fastsl2p/_fastsl2p*.so
 /python/fastsl2p/_fastsl2p*.pyd
