@@ -43,7 +43,7 @@ fastsl2p search --bbox 23.70,38.05,23.75,38.08 --dates 2024-04-01/2024-09-30 --c
 
 
 <p align="center">
-  <img src="ass[Showcase](https://mixstam1821.github.io/fastsl2p/)ets/Screenshot_20261219_123959.png" width="760" alt="fastsl2p Bokeh dashboard">
+  <img src="assets/Screenshot_20261219_123959.png" width="760" alt="fastsl2p Bokeh dashboard">
 </p>
 
 ---
