@@ -100,7 +100,8 @@ jobs:
         with:
           name: ${{ matrix.wheels }}
           path: dist
-      - run: pip install --no-index --find-links dist fastsl2p
+      - run: pip install numpy
+      - run: pip install --no-index --no-deps --find-links dist fastsl2p
       - run: pip install -r requirements-dev.txt
       - run: python -c "import fastsl2p; print(fastsl2p.__version__)"
       - run: fastsl2p --version
