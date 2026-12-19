@@ -3,7 +3,7 @@
 **Vegetation maps from Sentinel-2, fast: leaf area index, fAPAR, vegetation cover, chlorophyll and water content, with Rust.**
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mixstam1821/fastsl2p/main/assets/dashboard.png" width="760" alt="fastsl2p Bokeh dashboard">
+  <img src="assets/Screenshot_20261219_124025.png" width="760" alt="fastsl2p Bokeh dashboard">
 </p>
 
 Give it a Sentinel-2 L2A product (the `.zip` as you download it), or just an area and dates (it
@@ -38,6 +38,10 @@ fastsl2p S2B_MSIL2A_20230823T095559_N0509_R122_T34UCF_20230823T124759.zip -o out
 # nothing downloaded first: every clear date of a field's season, from the cloud
 fastsl2p search --bbox 23.70,38.05,23.75,38.08 --dates 2024-04-01/2024-09-30 --cloud 30 --run -v LAI -c -o season/
 ```
+
+<p align="center">
+  <img src="assets/Screenshot_20261219_123959.png" width="760" alt="fastsl2p Bokeh dashboard">
+</p>
 
 ---
 
@@ -157,10 +161,9 @@ near-infrared): sharper, but less information per pixel (CWC in particular).
 All options: `fastsl2p --help`.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mixstam1821/fastsl2p/main/assets/lai_quicklook.png" width="360" alt="LAI quicklook">
-  <img src="https://raw.githubusercontent.com/mixstam1821/fastsl2p/main/assets/histograms.png" width="430" alt="histograms">
+  <img src="assets/Screenshot_20261219_123754.png" width="360" alt="LAI quicklook">
+  <img src="assets/Screenshot_20261219_123934.png" width="430" alt="histograms">
 </p>
-<p align="center"><sub>Pictures from the test product (real Sentinel-2 metadata, synthetic bands; see below).</sub></p>
 
 ### Python
 
