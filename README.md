@@ -39,7 +39,7 @@ fastsl2p S2B_MSIL2A_20230823T095559_N0509_R122_T34UCF_20230823T124759.zip -o out
 fastsl2p search --bbox 23.70,38.05,23.75,38.08 --dates 2024-04-01/2024-09-30 --cloud 30 --run -v LAI -c -o season/
 ```
 
-[Showcase](https://mixstam1821.github.io/fastsl2p/)
+[Showcase](https://mixstam1821.github.io/fastsl2p/assets/fastsl2p_showcase.html)
 
 
 <p align="center">
