@@ -1,4 +1,6 @@
-# fastsl2p
+<p align="center">
+  <img src="assets/fcicube.png" >
+</p>
 
 **Vegetation maps from Sentinel-2, fast: leaf area index, fAPAR, vegetation cover, chlorophyll and water content, with Rust.**
 
